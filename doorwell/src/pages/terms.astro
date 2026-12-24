@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Pending from '../components/Pending.astro';
+import { site } from '../config/site.mjs';
+---
+<Base title="Website Terms | Doorwell" description="Terms for using the Doorwell Valet Trash website.">
+  <article class="page-head wrap prose">
+    {!site.legalEffectiveDate && <p class="notice"><strong>Draft.</strong> These terms need legal review before publication.</p>}
+    <h1>Website terms</h1>
+    <p>Effective date: <Pending value={site.legalEffectiveDate} label="date" />. This website is operated by <Pending value={site.legalEntity} label="legal entity" />, doing business as {site.fullName}.</p>
+    <h2>Information, not an offer</h2>
+    <p>This site describes our services in general terms. Schedules, prices, coverage and responsibilities are set only in a signed written agreement. Requesting a quote does not commit either of us.</p>
+    <h2>No guaranteed results</h2>
+    <p>Any mention of amenity revenue describes a possibility. Results depend on your property, agreements, costs and applicable law. Nothing here is legal or financial advice.</p>
+    <h2>Careers</h2>
+    <p>Sharing your interest in work is not an application for a guaranteed position, and it does not create an employment relationship.</p>
+    <h2>Using the site</h2>
+    <p>Send accurate information, and do not disrupt the site, submit someone else’s details without permission, or use the forms for spam.</p>
+    <h2>Content</h2>
+    <p>The text, design and illustrations on this site belong to Doorwell or are used with permission.</p>
+    <h2>Governing law</h2>
+    <p>New Jersey law is proposed to govern these terms, subject to legal review.</p>
+    <h2>Questions</h2>
+    <p>Write to <Pending value={site.email} label="email address" href={`mailto:${site.email}`} />.</p>
+  </article>
+  <div class="section"></div>
+</Base>

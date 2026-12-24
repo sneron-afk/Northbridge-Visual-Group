@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { site } from '../config/site.mjs';
+---
+<Base title="Part-Time Evening Jobs in New Jersey | Doorwell Careers" description="Adults 18 and older can express interest in part-time evening route work with Doorwell Valet Trash in North and Central New Jersey.">
+  <section class="page-head wrap">
+    <h1>Evening work, close to home.</h1>
+    <p class="lead">Doorwell is gathering interest from adults who would like a part-time evening route, ideally in or near the community where they live. College students are welcome.</p>
+    <div class="actions"><a class="button" href="#apply">Share your interest</a></div>
+  </section>
+  <section class="section">
+    <div class="wrap split">
+      <h2>The route</h2>
+      <dl class="rows">
+        <div><dt>When</dt><dd>Part-time evenings, usually a few hours a night. Nights and times depend on the property.</dd></div>
+        <div><dt>What you’ll do</dt><dd>Collect bagged trash from participating doors, move it by cart to the approved waste area, keep hallways clean, and report spills, hazards and missed doors.</dd></div>
+        <div><dt>What you won’t do</dt><dd>Enter apartments, open bags or handle medical, chemical or hazardous waste.</dd></div>
+        <div><dt>Support</dt><dd>Route training, gloves and other safety gear, and an area supervisor to call.</dd></div>
+        {site.careersPay && <div><dt>Pay</dt><dd>{site.careersPay}</dd></div>}
+      </dl>
+    </div>
+  </section>
+  <section class="section tint">
+    <div class="wrap split">
+      <h2>What we look for</h2>
+      <ul class="bullets lead">
+        <li>18 or older</li>
+        <li>Dependable on scheduled evenings</li>
+        <li>Able to do the physical work of a route, with or without reasonable accommodation</li>
+        <li>Courteous with residents and careful with their homes</li>
+        <li>Willing to follow safety procedures every time</li>
+      </ul>
+    </div>
+  </section>
+  <section class="section" id="apply">
+    <div class="wrap split">
+      <div>
+        <h2>Share your interest</h2>
+        <p>This is a first step and not a job offer. Openings depend on where routes begin.</p>
+        <p>We keep applicant information separate from customer inquiries.</p>
+      </div>
+      <LeadForm form="careers" />
+    </div>
+  </section>
+</Base>

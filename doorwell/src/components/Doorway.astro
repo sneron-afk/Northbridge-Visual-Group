@@ -1,0 +1,48 @@
+---
+/**
+ * One apartment door, drawn as an SVG group in a 260 x 400 box whose floor is
+ * at y=400. `state` shows a step of the evening:
+ * out | collect | transfer | in | plain
+ */
+interface Props { x?: number; state?: string; label: string; lit?: boolean }
+const { x = 0, state = 'plain', label, lit = true } = Astro.props;
+const wasteRoom = state === 'transfer';
+---
+<g transform={`translate(${x} 0)`}>
+  {lit && <>
+    <ellipse cx="218" cy="205" rx="95" ry="150" fill="url(#lampglow)" />
+    <rect x="211" y="150" width="14" height="38" rx="7" fill="var(--lamp)" />
+    <rect x="215" y="188" width="6" height="8" fill="var(--sage)" />
+  </>}
+  <rect x="44" y="96" width="146" height="304" fill="var(--forest-deep)" />
+  {state === 'in' ? <>
+    <rect x="54" y="106" width="126" height="294" fill="var(--lamp)" />
+    <path d="M54 106 L112 122 V392 L54 400Z" fill="var(--sage)" />
+    <path d="M64 124 L102 134 V236 L64 238Z M64 254 L102 252 V376 L64 382Z" fill="none" stroke="var(--forest-lift)" stroke-opacity=".45" stroke-width="2" />
+    <circle cx="104" cy="262" r="4" fill="var(--forest-deep)" />
+  </> : wasteRoom ? <>
+    <rect x="54" y="106" width="126" height="294" fill="var(--sage)" />
+    <path d="M117 106V400" stroke="var(--forest-deep)" stroke-width="3" />
+    <path d="M108 236v44M126 236v44" stroke="var(--forest-deep)" stroke-width="5" stroke-linecap="round" />
+  </> : <>
+    <rect x="54" y="106" width="126" height="294" fill="var(--sage)" />
+    <path d="M70 124h94v104H70zM70 250h94v126H70z" fill="none" stroke="var(--forest-lift)" stroke-opacity=".45" stroke-width="2" />
+    <circle cx="117" cy="168" r="3.5" fill="var(--forest-deep)" />
+    <path d="M168 258h-20" stroke="var(--forest-deep)" stroke-width="5" stroke-linecap="round" />
+    <rect x="54" y="395" width="126" height="5" fill="var(--lamp)" />
+  </>}
+  <text x="218" y="232" text-anchor="middle" fill="var(--paper)" font-size="20" font-weight="600">{label}</text>
+
+  {state === 'out' && <>
+    <path d="M166 356c-3-12 6-20 18-24l-7-10h22l-7 10c14 4 23 12 20 24z" fill="var(--paper)" />
+    <path d="M156 354h66l-6 46h-54z" fill="var(--forest-lift)" stroke="var(--paper)" stroke-width="2.5" />
+  </>}
+  {(state === 'collect' || wasteRoom) && <>
+    {state === 'collect' && <path d="M0 356h44l-4 44H4z" fill="var(--forest-lift)" stroke="var(--paper)" stroke-width="2.5" />}
+    <path d="M94 318c-4-20 10-32 26-38l-8-12h26l-8 12c20 6 32 18 28 38zM142 318c-2-16 8-26 20-30l-6-10h22l-6 10c14 5 22 14 20 30z" fill="var(--paper)" />
+    <path d="M76 312h132l-10 72H88z" fill="var(--forest)" stroke="var(--paper)" stroke-width="2.5" />
+    <path d="M208 312l18-46h14" fill="none" stroke="var(--paper)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    <g fill="var(--forest-deep)" stroke="var(--paper)" stroke-width="3"><circle cx="106" cy="389" r="10" /><circle cx="180" cy="389" r="10" /></g>
+  </>}
+  {state === 'in' && <path d="M122 350h46l-4 50h-38z" fill="var(--forest-lift)" stroke="var(--forest-deep)" stroke-width="2.5" />}
+</g>

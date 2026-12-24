@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import LeadForm from '../components/LeadForm.astro';
+import Pending from '../components/Pending.astro';
+import { site } from '../config/site.mjs';
+---
+<Base title="Request a Valet Trash Quote | Contact Doorwell" description="Request a customized valet trash quote for your New Jersey apartment community, or send Doorwell a general question.">
+  <section class="page-head wrap">
+    <h1>Let’s talk about your community.</h1>
+    <p class="lead">Managers and owners can request a quote below. For anything else, <a href="#message">send a message</a>.</p>
+  </section>
+  <section class="section" id="quote">
+    <div class="wrap split">
+      <div>
+        <h2>Request a property quote</h2>
+        <p>Estimates are fine. We use your answers to prepare for a first conversation and a site walk.</p>
+        <p>There is no payment and no binding agreement.</p>
+      </div>
+      <LeadForm form="quote" />
+    </div>
+  </section>
+  <section class="section tint" id="about">
+    <div class="wrap split">
+      <h2>About Doorwell</h2>
+      <div class="stack">
+        <p class="lead">Doorwell is a New Jersey business with a simple idea: a well-run home starts at the front door. Doorwell Valet Trash is our first service.</p>
+        <p>We want apartment communities to be cleaner and easier to live in, and we want the evening work that makes that possible to go to people nearby.</p>
+        <h3>The standards we work to</h3>
+        <ul class="bullets">
+          <li>Collect on the agreed nights, within the agreed window</li>
+          <li>Leave hallways as clear as we found them, or clearer</li>
+          <li>Respect residents’ privacy and property</li>
+          <li>Answer missed-pickup reports and fix the cause</li>
+          <li>Tell managers about problems before they have to ask</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="message">
+    <div class="wrap split">
+      <div>
+        <h2>Send a message</h2>
+        <p>Phone: <Pending value={site.phone} label="number" href={`tel:${site.phone?.replace(/[^\d+]/g, '')}`} /></p>
+        <p>Email: <Pending value={site.email} label="address" href={`mailto:${site.email}`} /></p>
+        <p>Residents: for a missed pickup, please contact your property office first.</p>
+      </div>
+      <LeadForm form="contact" />
+    </div>
+  </section>
+</Base>

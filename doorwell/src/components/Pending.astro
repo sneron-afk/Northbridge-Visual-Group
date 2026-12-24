@@ -1,0 +1,6 @@
+---
+/** Shows a real value, or a marked placeholder while it is unresolved. */
+interface Props { value: string | null; label: string; href?: string }
+const { value, label, href } = Astro.props;
+---
+{value ? (href ? <a href={href}>{value}</a> : value) : <span class="pending">[{label} to be confirmed]</span>}

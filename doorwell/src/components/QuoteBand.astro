@@ -1,0 +1,14 @@
+---
+import { quoteHref, site } from '../config/site.mjs';
+interface Props { title?: string }
+const { title = 'Tell us about your property.' } = Astro.props;
+---
+<section class="band dark">
+  <div class="wrap band-row">
+    <div>
+      <h2>{title}</h2>
+      <p>We will talk through the layout, plan a site walk and prepare a customized quote. No payment and no commitment.</p>
+    </div>
+    <a class="button light" href={quoteHref}>Request a Quote</a>
+  </div>
+</section>

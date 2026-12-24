@@ -1,0 +1,57 @@
+---
+import { forms } from '../../shared/forms.mjs';
+import { destinationFor } from '../../shared/delivery.mjs';
+interface Props { form: 'quote' | 'contact' | 'careers' }
+const { form } = Astro.props;
+const def = forms[form];
+const connected = Boolean(destinationFor(form, process.env));
+const id = (n: string) => `${form}-${n}`;
+---
+<form class="lead-form" method="post" action={`/api/${form}`} data-form={form}>
+  {!connected && (
+    <p class="notice"><strong>This form is not connected yet.</strong> Until an inbox or CRM is set up, nothing you enter will be sent or saved.</p>
+  )}
+  <p class="form-note">Fields are required unless marked optional.</p>
+  <div class="fields">
+    {def.fields.map((f: any) => {
+      const describedBy = [f.hint && id(`${f.name}-hint`), id(`${f.name}-error`)].filter(Boolean).join(' ');
+      const common = { id: id(f.name), name: f.name, required: f.required, 'aria-describedby': describedBy };
+      const optional = !f.required && <span class="optional"> (optional)</span>;
+      const hint = f.hint && <p class="hint" id={id(`${f.name}-hint`)}>{f.hint}</p>;
+      const error = <p class="field-error" id={id(`${f.name}-error`)} data-error={f.name}></p>;
+      if (f.type === 'checkbox') return (
+        <div class="field wide">
+          <label class="check"><input type="checkbox" value="yes" {...common} /><span>{f.label}{f.privacyLink && <> Read the <a href="/privacy/">privacy notice</a>.</>}</span></label>
+          {error}
+        </div>
+      );
+      if (f.type === 'checkboxes') return (
+        <fieldset class="field wide" aria-describedby={describedBy}>
+          <legend>{f.label}{optional}</legend>
+          <div class="checks">{f.options.map((o: string) => <label class="check"><input type="checkbox" name={f.name} value={o} /><span>{o}</span></label>)}</div>
+          {error}
+        </fieldset>
+      );
+      return (
+        <div class:list={['field', f.wide && 'wide']}>
+          <label for={common.id}>{f.label}{optional}</label>
+          {hint}
+          {f.type === 'select' ? (
+            <select {...common}><option value="">Choose one</option>{f.options.map((o: string) => <option>{o}</option>)}</select>
+          ) : f.type === 'textarea' ? (
+            <textarea {...common} rows="5" maxlength={f.max}></textarea>
+          ) : f.type === 'number' ? (
+            <input type="text" inputmode="numeric" {...common} />
+          ) : (
+            <input type={f.type} maxlength={f.max} autocomplete={f.autocomplete} {...common} />
+          )}
+          {error}
+        </div>
+      );
+    })}
+  </div>
+  <div class="trap" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+  <button class="button" type="submit">{def.submitLabel}</button>
+  <div class="form-status" role="status" tabindex="-1"></div>
+</form>
+<script>import '../scripts/lead-form.mjs';</script>

@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import QuoteBand from '../components/QuoteBand.astro';
+import { quoteHref } from '../config/site.mjs';
+import { benefits, faqs } from '../config/content.mjs';
+const process = [
+  ['Conversation', 'You tell us about the property, your current trash setup and what residents ask for.'],
+  ['Site walk', 'We look at stairs, elevators, trash rooms, accessibility and a safe transfer area, and estimate how long a route takes.'],
+  ['Written proposal', 'You receive a customized quote with the collection window, volume rules, disposal route and staffing plan.'],
+  ['Service agreement', 'Both sides agree in writing on schedule, responsibilities, building access and how missed pickups are reported.'],
+  ['Resident launch', 'We help prepare clear instructions for residents, then begin collection on the agreed date.'],
+];
+---
+<Base title="Multifamily Trash Amenity for Property Managers | Doorwell" description="Add a multifamily trash amenity with a customized collection schedule, resident guidelines and route plan. Request a quote for your New Jersey community.">
+  <section class="page-head wrap">
+    <h1>Doorstep collection, planned around your property.</h1>
+    <p class="lead">Offer a convenient amenity without adding another daily task to your team. No two buildings move trash the same way, so no two service plans are identical.</p>
+    <div class="actions"><a class="button" href={quoteHref}>Request a Quote</a></div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <h2>What your community gets</h2>
+      <ul class="rows">{benefits.map((b) => <li><h3>{b.title}</h3><p>{b.body}</p></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section tint">
+    <div class="wrap split">
+      <h2>How it fits your amenity package</h2>
+      <div class="stack">
+        <p class="lead">Many properties present valet trash alongside parking, package handling or a fitness room.</p>
+        <p>You decide how the service is offered and billed to residents. A resident amenity fee may help cover the cost or create additional revenue. The result depends on your agreement, occupancy, lease terms, applicable law and costs, and we make no guarantee.</p>
+        <p>We recommend reviewing lease and fee language with your counsel before launch.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div><h2>From first call to first pickup</h2></div>
+      <ol class="rows">{process.map(([t, b]) => <li><h3>{t}</h3><p>{b}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="wrap split">
+      <h2>What we settle before service starts</h2>
+      <ul class="bullets lead">
+        <li>Building-specific fire and egress rules</li>
+        <li>The collection window and nights of service</li>
+        <li>Containers, bag limits and prohibited items</li>
+        <li>Access to the building and designated waste area</li>
+        <li>Insurance and local requirements</li>
+        <li>Contacts for missed pickups and urgent issues</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap split"><h2>Questions and answers</h2><Faq items={faqs} /></div>
+  </section>
+  <QuoteBand title="Start with a quote request." />
+</Base>

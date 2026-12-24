@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Pending from '../components/Pending.astro';
+import { site } from '../config/site.mjs';
+---
+<Base title="Privacy Notice | Doorwell" description="How Doorwell handles contact information submitted through this website.">
+  <article class="page-head wrap prose">
+    {!site.legalEffectiveDate && <p class="notice"><strong>Draft.</strong> This notice needs legal review before publication.</p>}
+    <h1>Privacy notice</h1>
+    <p>Effective date: <Pending value={site.legalEffectiveDate} label="date" />. This notice covers information you submit through this website to <Pending value={site.legalEntity} label="legal entity" />, doing business as {site.fullName}.</p>
+    <h2>What we collect</h2>
+    <p>We collect what you type into our forms:</p>
+    <ul class="bullets">
+      <li>Quote requests: your name, company, contact details, and facts about the property.</li>
+      <li>Messages: your name, email address, and message.</li>
+      <li>Careers interest: your name, contact details, preferred location, availability, experience, and confirmation that you are 18 or older.</li>
+    </ul>
+    <p>Please do not send dates of birth, Social Security numbers, government ID numbers, or financial or medical information. Our hosting provider also processes technical data such as IP addresses to deliver the site and limit abuse.</p>
+    <h2>How we use it</h2>
+    <p>We use it to reply to you, prepare a quote, consider you for work, and protect the forms from spam. Checking the consent box lets us contact you about your submission. It does not sign you up for marketing.</p>
+    <h2>Who receives it</h2>
+    <p>We share it with service providers that host the site and deliver or store submissions for us, and when the law requires it. We do not sell it. Applicant information is kept separate from sales inquiries.</p>
+    <h2>How long we keep it</h2>
+    <p>Quote requests and messages: <Pending value={site.leadRetention} label="retention period" />. Careers submissions: <Pending value={site.applicantRetention} label="retention period" />.</p>
+    <h2>Your choices</h2>
+    <p>You can ask to see, correct or delete what you sent, or withdraw your consent to be contacted. Write to <Pending value={site.email} label="email address" href={`mailto:${site.email}`} />.</p>
+    <h2>Cookies and tracking</h2>
+    <p>This site does not set advertising or analytics cookies.</p>
+    <h2>Children</h2>
+    <p>This site is for adults. We do not knowingly collect information from anyone under 18.</p>
+  </article>
+  <div class="section"></div>
+</Base>

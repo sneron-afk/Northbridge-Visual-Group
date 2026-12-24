@@ -1,0 +1,12 @@
+---
+import Doorway from './Doorway.astro';
+const doors = [
+  { label: '201', state: 'plain' }, { label: '202', state: 'out' }, { label: '203', state: 'plain' }, { label: '204', state: 'collect' },
+  { label: '205', state: 'out' }, { label: '206', state: 'plain' }, { label: '207', state: 'out' }, { label: '208', state: 'plain' },
+];
+---
+<svg class="corridor" viewBox="0 60 2080 390" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of an apartment hallway in the evening. Containers sit outside some doors and a collection cart is stopped at unit 204.">
+  <rect x="-2000" y="388" width="6080" height="12" fill="var(--forest-deep)" />
+  <rect x="-2000" y="400" width="6080" height="60" fill="var(--sage)" />
+  {doors.map((d, i) => <Doorway x={i * 260} label={d.label} state={d.state} />)}
+</svg>

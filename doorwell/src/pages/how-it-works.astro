@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import Steps from '../components/Steps.astro';
+import QuoteBand from '../components/QuoteBand.astro';
+---
+<Base title="How Apartment Valet Waste Collection Works | Doorwell" description="How apartment doorstep trash collection works for residents: what to set out, when to set it out, which items are prohibited and how to report a missed pickup.">
+  <section class="page-head wrap">
+    <h1>Set it out. We take it from there.</h1>
+    <p class="lead">Your property sets the collection nights, the window and the container. These are the basics, and your community’s instructions always come first.</p>
+  </section>
+  <section class="section dark"><div class="wrap"><h2>Four steps each collection night</h2><Steps /></div></section>
+
+  <section class="section">
+    <div class="wrap split">
+      <h2>Before you set out a bag</h2>
+      <dl class="rows">
+        <div><dt>Use sealed bags</dt><dd>Tie household trash in a sturdy, leak-free bag that fits inside the approved container. Loose trash is not collected.</dd></div>
+        <div><dt>Keep it liftable</dt><dd>One person has to carry each bag safely. Your property’s guidelines list the size and weight limits.</dd></div>
+        <div><dt>Wait for the window</dt><dd>Set containers out only during the designated time and bring them back in afterward. Hallways must stay clear outside the window.</dd></div>
+        <div><dt>Wrap anything sharp</dt><dd>Protect broken glass so it cannot cut through the bag. Medical sharps are never accepted.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section tint">
+    <div class="wrap split">
+      <h2>Please don’t leave these at your door</h2>
+      <div class="stack">
+        <ul class="bullets lead">
+          <li>Medical waste, needles or other sharps</li>
+          <li>Chemicals, paint, fuel or other hazardous material</li>
+          <li>Batteries</li>
+          <li>Furniture, appliances and oversized items</li>
+          <li>Loose or unbagged trash</li>
+        </ul>
+        <p>Ask your property office how to dispose of these. Recycling rules differ by town and building, so follow your community’s instructions.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <h2>If we missed your door</h2>
+      <div class="stack">
+        <p class="lead">Report it through your property office or the contact in your resident instructions. Include your building, unit number and the collection night.</p>
+        <p>Bring the container back inside while you wait for a reply, so the hallway stays clear.</p>
+        <p>Route employees never enter apartments and do not open bags.</p>
+      </div>
+    </div>
+  </section>
+  <QuoteBand title="Manage a community? Let’s plan a route." />
+</Base>

@@ -22,11 +22,13 @@ npm run dev
 
 | To change | Edit |
 | --- | --- |
-| Name, tagline, contact details, towns, colors, pay text | `src/config/site.mjs` |
+| Name, tagline, contact details, towns, design, colors, pay text | `src/config/site.mjs` |
 | Shared copy: steps, benefits, FAQ | `src/config/content.mjs` |
 | Page copy | `src/pages/` |
 | Form fields and validation (browser and server) | `shared/forms.mjs` |
 | Where submissions go | `shared/delivery.mjs` and environment variables |
+
+There are two designs with the same copy. Choose one with `look` in `site.mjs` (`classic` or `luxury`), or build the other without editing files: `SITE_LOOK=luxury npm run build`. Luxury styles are in `src/styles/luxury.css`.
 
 A `null` in `site.mjs` appears on the site as a bracketed placeholder.
 

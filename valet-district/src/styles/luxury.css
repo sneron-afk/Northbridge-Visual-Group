@@ -1,0 +1,62 @@
+/* The luxury look. Everything here applies only when `look` is 'luxury'. */
+[data-look=luxury]{
+  body{font-family:'Albert Sans Variable',system-ui,sans-serif;font-size:1.0625rem;line-height:1.7}
+  h1,h2,h3,.wordmark b,.rows dt,.faq summary,.towns p{font-family:Marcellus,Georgia,serif;font-weight:400;letter-spacing:-.005em}
+  h1{font-size:clamp(2.7rem,5.6vw,4.9rem);line-height:1.06}
+  h2{font-size:clamp(2rem,3.5vw,3.1rem);line-height:1.15}
+  h3,.rows dt{font-size:1.5rem}
+  .lead,.hero-copy p{font-size:1.1875rem;line-height:1.65}
+
+  .button{border-radius:0;font-weight:500;padding:1.05rem 1.75rem}
+  .button.light{background:var(--lamp);color:var(--forest-deep)}
+  .button.light:hover{background:#e6cb9c}
+  .site-header .button{padding:.75rem 1.2rem}
+  .nav-toggle,.lead-form,.notice,.field :is(input:not([type=checkbox]),select,textarea),.form-status.good{border-radius:0}
+  .nav-toggle{font-weight:500}
+
+  .wordmark{gap:.85rem}
+  .wordmark svg{height:2.5rem;color:var(--lamp)}
+  .wordmark svg path{stroke-width:1}
+  .wordmark b,.wordmark small{display:block}
+  .wordmark b{font-size:1.6rem}
+  .wordmark small{margin:.3rem 0 0;font-size:.9rem;line-height:1;color:var(--sage)}
+  .site-header.dark{background:var(--forest-deep)}
+  .preview-bar{background:var(--sage-pale)}
+
+  .hero{position:relative;background:var(--forest-deep)}
+  .hero-copy{position:relative;z-index:1;display:block;padding-block:clamp(3rem,7vw,5rem) 3rem}
+  .hero-copy>*{max-width:35rem}
+  .hero-copy h1+div{margin-top:1.75rem}
+  .residence{overflow:hidden}
+  .residence svg{--w:44rem;overflow:visible;display:block;width:var(--w);height:calc(var(--w)*.5625);margin-left:calc(50% - var(--w)*.7375)}
+  @media (min-width:40rem){.residence svg{--w:64rem}}
+  @media (min-width:68rem){
+    .hero{display:grid;align-items:center;min-height:min(60rem,calc(100vh - 8.5rem))}
+    .hero-copy{padding-block:4rem 6rem}
+    .hero-copy>*{max-width:31rem}
+    .residence{position:absolute;inset:0}
+    .residence svg{width:100%;height:100%;margin:0}
+  }
+
+  .page-head:not(.prose){width:100%;background:var(--forest-deep);color:var(--paper);padding-inline:max(1.25rem,(100% - 76rem)/2);padding-block:clamp(3rem,7vw,6rem)}
+  .page-head:not(.prose) .button{background:var(--lamp);color:var(--forest-deep)}
+  .page-head:not(.prose) .button:hover{background:#e6cb9c}
+  .page-head:not(.prose) :focus-visible{outline-color:var(--lamp)}
+  .page-head+.section{padding-top:clamp(4rem,9vw,7.5rem)}
+  .page-head+.section.dark{background:var(--paper);color:var(--ink)}
+  .page-head+.section.dark :focus-visible{outline-color:var(--forest)}
+
+  .steps{gap:2.5rem 3rem;counter-reset:step}
+  .steps li{display:block;counter-increment:step;border-top:1px solid var(--lamp);padding-top:1.5rem}
+  .steps li::before{content:counter(step);font:400 2.75rem/1 Marcellus,Georgia,serif;color:var(--lamp)}
+  .page-head+.section .steps li::before{color:#8a6a3a}
+  .steps h3{margin-top:1.25rem}
+  .steps p{margin-right:0}
+  .towns h3{font-family:inherit;font-size:1.0625rem;font-weight:600}
+  .towns p{font-size:1.7rem;line-height:1.4}
+  .faq summary{font-size:1.3rem}
+  .faq summary::after{font-family:'Albert Sans Variable',sans-serif;font-weight:300}
+  .bullets li::before{width:.8rem;height:1px;top:.85em;background:#8a6a3a}
+  .bullets li{padding-left:1.75rem}
+  .dark .bullets li::before{background:var(--lamp)}
+}

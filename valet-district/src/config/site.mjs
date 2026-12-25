@@ -51,18 +51,35 @@ export const site = {
     { county: 'Somerset County', towns: ['Bound Brook', 'Somerville'] },
   ],
 
+  /** Which design to build: 'classic' or 'luxury'. Both share the same copy. */
+  look: 'classic',
+
   /** Emitted as CSS custom properties, so a change here recolors every page. */
-  colors: {
-    forest: '#17392c',
-    'forest-deep': '#0e271d',
-    'forest-lift': '#23503f',
-    paper: '#fbf9f3',
-    sage: '#b4c4ae',
-    'sage-pale': '#e4eadd',
-    ink: '#16241d',
-    'ink-soft': '#4b5b52',
-    lamp: '#f3cf86',
-    error: '#a32a1c',
+  looks: {
+    classic: {
+      forest: '#17392c',
+      'forest-deep': '#0e271d',
+      'forest-lift': '#23503f',
+      paper: '#fbf9f3',
+      sage: '#b4c4ae',
+      'sage-pale': '#e4eadd',
+      ink: '#16241d',
+      'ink-soft': '#4b5b52',
+      lamp: '#f3cf86',
+      error: '#a32a1c',
+    },
+    luxury: {
+      forest: '#10261e',
+      'forest-deep': '#091812',
+      'forest-lift': '#1d3d31',
+      paper: '#ffffff',
+      sage: '#c9cbc6',
+      'sage-pale': '#eeefec',
+      ink: '#121a16',
+      'ink-soft': '#515a55',
+      lamp: '#d3b27c',
+      error: '#a32a1c',
+    },
   },
 };
 

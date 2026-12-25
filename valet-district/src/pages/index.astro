@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Corridor from '../components/Corridor.astro';
+import Residence from '../components/Residence.astro';
+import { luxury } from '../config/look.mjs';
 import Steps from '../components/Steps.astro';
 import Faq from '../components/Faq.astro';
 import QuoteBand from '../components/QuoteBand.astro';
@@ -16,7 +18,7 @@ import { benefits, faqs } from '../config/content.mjs';
         <div class="actions"><a class="button light" href={quoteHref}>Request a Property Quote</a><a href="/how-it-works/">See How It Works</a></div>
       </div>
     </div>
-    <Corridor />
+    {luxury ? <Residence /> : <Corridor />}
   </section>
 
   <section class="section">

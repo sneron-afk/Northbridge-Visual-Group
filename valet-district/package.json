@@ -12,7 +12,9 @@
     "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/albert-sans": "^5.3.1",
     "@fontsource-variable/familjen-grotesk": "^5.3.1",
+    "@fontsource/marcellus": "^5.3.1",
     "astro": "^7.5.3"
   }
 }

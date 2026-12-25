@@ -1,15 +1,16 @@
 ---
 import Doorway from './Doorway.astro';
+import { luxury } from '../config/look.mjs';
 import { steps } from '../config/content.mjs';
 ---
 <ol class="steps">
   {steps.map((s, i) => (
     <li>
-      <svg viewBox="0 70 260 350" aria-hidden="true" focusable="false">
+      {!luxury && <svg viewBox="0 70 260 350" aria-hidden="true" focusable="false">
         <rect y="388" width="260" height="12" fill="var(--forest-deep)" />
         <rect y="400" width="260" height="20" fill="var(--sage)" />
         <Doorway state={s.state} label={String(i + 1)} />
-      </svg>
+      </svg>}
       <h3>{s.title}</h3>
       <p>{s.short}</p>
     </li>

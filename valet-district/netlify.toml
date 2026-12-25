@@ -1,4 +1,4 @@
-# In Netlify, create a separate site and set its base directory to "doorwell".
+# In Netlify, create a separate site and set its base directory to "valet-district".
 [build]
   command = "npm run build"
   publish = "dist"

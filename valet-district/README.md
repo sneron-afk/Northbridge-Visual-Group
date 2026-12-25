@@ -1,4 +1,4 @@
-# Doorwell Valet Trash website
+# Valet District website
 
 A static [Astro](https://astro.build) site with one Netlify function that receives the forms. It is independent of the other site in this repository.
 
@@ -32,11 +32,11 @@ A `null` in `site.mjs` appears on the site as a bracketed placeholder.
 
 ## Deploy on Netlify
 
-1. Create a **new** Netlify site from this repository and set its base directory to `doorwell`. The build settings and security headers come from `doorwell/netlify.toml`.
+1. Create a **new** Netlify site from this repository and set its base directory to `valet-district`. The build settings and security headers come from `valet-district/netlify.toml`.
 2. Add the environment variables below with both the **Builds** and **Functions** scopes. The build uses them to decide whether to show the "not connected" notice.
 3. Redeploy, then send one real test through each form and confirm that it arrives.
 
-The other site publishes the repository root, so once this folder is on its production branch, these source files are also reachable there under `/doorwell/`. Moving Doorwell to its own repository avoids that.
+The other site publishes the repository root, so once this folder is on its production branch, these source files are also reachable there under `/valet-district/`. Moving Valet District to its own repository avoids that.
 
 ## Connect the forms
 

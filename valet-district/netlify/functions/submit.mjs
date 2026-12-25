@@ -1,3 +1,4 @@
+import { site } from '../../src/config/site.mjs';
 import { forms, readFormData, validate } from '../../shared/forms.mjs';
 import { deliver, destinationFor } from '../../shared/delivery.mjs';
 
@@ -15,7 +16,7 @@ function reply(request, status, code, message, errors) {
   const title = status === 200 ? 'Delivered' : 'Not sent';
   const next = status === 200 ? '<a href="/">Return to the home page</a>' : 'Use your browser’s back button to return to the form.';
   return new Response(
-    `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>${title} | Doorwell</title><body style="font:1.125rem/1.6 sans-serif;max-width:36rem;margin:4rem auto;padding:0 1.5rem"><h1>${title}</h1><p>${escapeHtml(message)}</p>${list}<p>${next}</p></body></html>`,
+    `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>${title} | ${site.brand}</title><body style="font:1.125rem/1.6 sans-serif;max-width:36rem;margin:4rem auto;padding:0 1.5rem"><h1>${title}</h1><p>${escapeHtml(message)}</p>${list}<p>${next}</p></body></html>`,
     { status, headers: { 'content-type': 'text/html; charset=utf-8' } },
   );
 }

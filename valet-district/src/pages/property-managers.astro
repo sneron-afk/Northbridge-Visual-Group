@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import QuoteBand from '../components/QuoteBand.astro';
-import { quoteHref } from '../config/site.mjs';
+import { quoteHref, site } from '../config/site.mjs';
 import { benefits, faqs } from '../config/content.mjs';
 const process = [
   ['Conversation', 'You tell us about the property, your current trash setup and what residents ask for.'],
@@ -12,7 +12,7 @@ const process = [
   ['Resident launch', 'We help prepare clear instructions for residents, then begin collection on the agreed date.'],
 ];
 ---
-<Base title="Multifamily Trash Amenity for Property Managers | Doorwell" description="Add a multifamily trash amenity with a customized collection schedule, resident guidelines and route plan. Request a quote for your New Jersey community.">
+<Base title={`Multifamily Trash Amenity for Property Managers | ${site.brand}`} description="Add a multifamily trash amenity with a customized collection schedule, resident guidelines and route plan. Request a quote for your New Jersey community.">
   <section class="page-head wrap">
     <h1>Doorstep collection, planned around your property.</h1>
     <p class="lead">Offer a convenient amenity without adding another daily task to your team. No two buildings move trash the same way, so no two service plans are identical.</p>

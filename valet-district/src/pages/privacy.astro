@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Pending from '../components/Pending.astro';
 import { site } from '../config/site.mjs';
 ---
-<Base title="Privacy Notice | Doorwell" description="How Doorwell handles contact information submitted through this website.">
+<Base title={`Privacy Notice | ${site.brand}`} description={`How ${site.brand} handles contact information submitted through this website.`}>
   <article class="page-head wrap prose">
     {!site.legalEffectiveDate && <p class="notice"><strong>Draft.</strong> This notice needs legal review before publication.</p>}
     <h1>Privacy notice</h1>

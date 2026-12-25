@@ -1,3 +1,5 @@
+import { site } from '../src/config/site.mjs';
+
 /**
  * One definition per form. The page markup, the browser validation and the
  * server validation all read from here, so they cannot drift apart.
@@ -25,7 +27,7 @@ export const forms = {
       { name: 'current', label: 'Valet trash today', type: 'select', required: true, options: ['No valet trash service', 'Have a provider now', 'Had it in the past', 'Not sure'] },
       { name: 'frequency', label: 'Preferred frequency', type: 'select', required: true, options: FREQUENCIES },
       { name: 'comments', label: 'Anything else we should know?', type: 'textarea', max: 2000, wide: true },
-      consent('Doorwell may contact me about this request.'),
+      consent(`${site.brand} may contact me about this request.`),
     ],
   },
   contact: {
@@ -37,7 +39,7 @@ export const forms = {
       { name: 'email', label: 'Email', type: 'email', required: true, max: 200, autocomplete: 'email' },
       { name: 'topic', label: 'I am a', type: 'select', required: true, wide: true, options: ['Property manager or owner', 'Resident', 'Job seeker', 'Other'] },
       { name: 'message', label: 'Message', type: 'textarea', required: true, max: 2000, wide: true },
-      consent('Doorwell may contact me about this message.'),
+      consent(`${site.brand} may contact me about this message.`),
     ],
   },
   careers: {
@@ -52,7 +54,7 @@ export const forms = {
       { name: 'availability', label: 'Evenings you are available', type: 'checkboxes', required: true, wide: true, options: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], missing: 'Choose at least one evening.' },
       { name: 'experience', label: 'Relevant experience', type: 'textarea', max: 2000, wide: true, hint: 'Please leave out your date of birth, Social Security number and ID numbers.' },
       { name: 'adult', label: 'I am 18 or older.', type: 'checkbox', required: true, wide: true, missing: 'You must be 18 or older to be considered.' },
-      consent('Doorwell may contact me about work opportunities.'),
+      consent(`${site.brand} may contact me about work opportunities.`),
     ],
   },
 };

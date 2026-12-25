@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Pending from '../components/Pending.astro';
 import { site } from '../config/site.mjs';
 ---
-<Base title="Website Terms | Doorwell" description="Terms for using the Doorwell Valet Trash website.">
+<Base title={`Website Terms | ${site.brand}`} description={`Terms for using the ${site.brand} website.`}>
   <article class="page-head wrap prose">
     {!site.legalEffectiveDate && <p class="notice"><strong>Draft.</strong> These terms need legal review before publication.</p>}
     <h1>Website terms</h1>
@@ -17,7 +17,7 @@ import { site } from '../config/site.mjs';
     <h2>Using the site</h2>
     <p>Send accurate information, and do not disrupt the site, submit someone else’s details without permission, or use the forms for spam.</p>
     <h2>Content</h2>
-    <p>The text, design and illustrations on this site belong to Doorwell or are used with permission.</p>
+    <p>The text, design and illustrations on this site belong to {site.brand} or are used with permission.</p>
     <h2>Governing law</h2>
     <p>New Jersey law is proposed to govern these terms, subject to legal review.</p>
     <h2>Questions</h2>

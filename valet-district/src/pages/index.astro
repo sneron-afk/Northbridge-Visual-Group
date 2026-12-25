@@ -7,12 +7,12 @@ import QuoteBand from '../components/QuoteBand.astro';
 import { quoteHref, site } from '../config/site.mjs';
 import { benefits, faqs } from '../config/content.mjs';
 ---
-<Base overWall title="Valet Trash Services for New Jersey Apartments | Doorwell" description="Scheduled apartment doorstep trash collection for multifamily communities in North and Central New Jersey, with a customized service plan for each property.">
+<Base overWall title={`Valet Trash Services for New Jersey Apartments | ${site.brand}`} description="Scheduled apartment doorstep trash collection for multifamily communities in North and Central New Jersey, with a customized service plan for each property.">
   <section class="hero dark">
     <div class="wrap hero-copy">
       <h1>{site.tagline}</h1>
       <div>
-        <p>Doorwell Valet Trash brings scheduled doorstep trash collection to multifamily communities in New Jersey, with a customized service plan for each property.</p>
+        <p>{site.brand} brings scheduled doorstep trash collection to multifamily communities in New Jersey, with a customized service plan for each property.</p>
         <div class="actions"><a class="button light" href={quoteHref}>Request a Property Quote</a><a href="/how-it-works/">See How It Works</a></div>
       </div>
     </div>
@@ -44,7 +44,7 @@ import { benefits, faqs } from '../config/content.mjs';
       <div class="stack">
         <p class="lead">When feasible, we recruit qualified adults from the communities we serve. They know the building, and the commute is a walk down the hall.</p>
         <p>Local hiring is backed by route training, a trained backup and an area supervisor who checks quality and steps in when someone is out.</p>
-        <a class="text-link" href="/careers/">Evening work with Doorwell</a>
+        <a class="text-link" href="/careers/">Evening work with {site.brand}</a>
       </div>
     </div>
   </section>

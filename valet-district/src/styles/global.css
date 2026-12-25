@@ -32,6 +32,7 @@ a:hover{text-decoration-thickness:2px}
 .wordmark svg{height:1.9rem;width:auto}
 .wordmark b{font-size:1.65rem;font-weight:600;letter-spacing:-.045em;line-height:1}
 .wordmark small{font-size:.95rem;margin-left:.3rem}
+@media (max-width:30rem){.wordmark b,.wordmark small{display:block}.wordmark small{margin:.15rem 0 0}.wordmark svg{height:2.4rem}}
 .header-row{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding-block:1.1rem}
 .home-link{text-decoration:none}
 .site-header nav,.site-header nav ul{display:flex;align-items:center;gap:1.4rem}

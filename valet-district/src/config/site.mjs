@@ -1,5 +1,5 @@
 /**
- * Central configuration for the Doorwell website.
+ * Central configuration for the Valet District website.
  *
  * Anything set to `null` is unresolved business information. The site shows a
  * clearly marked placeholder for it until you replace null with a real value.
@@ -14,10 +14,10 @@ export const site = {
    */
   launched: false,
 
-  brand: 'Doorwell',
-  wordmark: 'doorwell',
-  descriptor: 'Valet Trash',
-  fullName: 'Doorwell Valet Trash',
+  brand: 'Valet District',
+  wordmark: 'valet district',
+  descriptor: 'Trash Collection',
+  fullName: 'Valet District',
   tagline: 'Better living starts at your door.',
   secondaryMessage: 'Cleaner communities. Easier living.',
 

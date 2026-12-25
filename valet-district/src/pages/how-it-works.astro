@@ -1,9 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
+import { site } from '../config/site.mjs';
 import Steps from '../components/Steps.astro';
 import QuoteBand from '../components/QuoteBand.astro';
 ---
-<Base title="How Apartment Valet Waste Collection Works | Doorwell" description="How apartment doorstep trash collection works for residents: what to set out, when to set it out, which items are prohibited and how to report a missed pickup.">
+<Base title={`How Apartment Valet Waste Collection Works | ${site.brand}`} description="How apartment doorstep trash collection works for residents: what to set out, when to set it out, which items are prohibited and how to report a missed pickup.">
   <section class="page-head wrap">
     <h1>Set it out. We take it from there.</h1>
     <p class="lead">Your property sets the collection nights, the window and the container. These are the basics, and your community’s instructions always come first.</p>

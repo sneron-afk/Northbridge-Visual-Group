@@ -3,10 +3,10 @@ import Base from '../layouts/Base.astro';
 import LeadForm from '../components/LeadForm.astro';
 import { site } from '../config/site.mjs';
 ---
-<Base title="Part-Time Evening Jobs in New Jersey | Doorwell Careers" description="Adults 18 and older can express interest in part-time evening route work with Doorwell Valet Trash in North and Central New Jersey.">
+<Base title={`Part-Time Evening Jobs in New Jersey | ${site.brand} Careers`} description={`Adults 18 and older can express interest in part-time evening route work with ${site.brand} in North and Central New Jersey.`}>
   <section class="page-head wrap">
     <h1>Evening work, close to home.</h1>
-    <p class="lead">Doorwell is gathering interest from adults who would like a part-time evening route, ideally in or near the community where they live. College students are welcome.</p>
+    <p class="lead">{site.brand} is gathering interest from adults who would like a part-time evening route, ideally in or near the community where they live. College students are welcome.</p>
     <div class="actions"><a class="button" href="#apply">Share your interest</a></div>
   </section>
   <section class="section">
